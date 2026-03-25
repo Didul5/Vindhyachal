@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+myvenv/
+__pycache__/
+*.pyc
+
+# Environment files (NEVER commit these)
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Build output
+.next/
+out/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Videos (too large for git)
+*.mp4
+
+# Python
+*.egg-info/
+*.egg
+.eggs/
+
+# Misc
+*.log

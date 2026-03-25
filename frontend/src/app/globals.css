@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-cream-50 text-charcoal-600 font-sans transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-dark-200 text-charcoal-200;
+  }
+
+  ::selection {
+    @apply bg-sage-200 text-charcoal-700;
+  }
+
+  .dark ::selection {
+    @apply bg-sage-600 text-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-sage-500 text-white rounded-xl font-medium
+           hover:bg-sage-600 transition-all duration-300 ease-out
+           shadow-sm hover:shadow-md active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-cream-200 text-charcoal-600 rounded-xl font-medium
+           hover:bg-cream-300 transition-all duration-300 ease-out
+           border border-cream-400/30;
+  }
+  .dark .btn-secondary {
+    @apply bg-dark-300 text-charcoal-200 border-dark-400 hover:bg-dark-400;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 border border-sage-400 text-sage-600 rounded-xl font-medium
+           hover:bg-sage-50 transition-all duration-300 ease-out;
+  }
+  .dark .btn-outline {
+    @apply border-sage-500 text-sage-400 hover:bg-sage-600/20;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-red-500/10 text-red-600 rounded-xl font-medium text-sm
+           hover:bg-red-500/20 transition-all duration-300 ease-out
+           border border-red-200/50;
+  }
+  .dark .btn-danger {
+    @apply bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30;
+  }
+
+  .card {
+    @apply bg-white/70 backdrop-blur-sm rounded-2xl border border-cream-200/60
+           shadow-sm hover:shadow-md transition-all duration-300;
+  }
+  .dark .card {
+    @apply bg-dark-50/70 border-dark-400/40 shadow-none hover:shadow-none
+           hover:border-dark-500/60;
+  }
+
+  .card-solid {
+    @apply bg-white rounded-2xl border border-cream-200
+           shadow-sm;
+  }
+  .dark .card-solid {
+    @apply bg-dark-50 border-dark-400/40 shadow-none;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300
+           focus:border-sage-400 focus:ring-2 focus:ring-sage-200/50
+           outline-none transition-all duration-200
+           placeholder:text-charcoal-300;
+  }
+  .dark .input-field {
+    @apply bg-dark-100 border-dark-400 text-charcoal-200
+           focus:border-sage-500 focus:ring-sage-600/30
+           placeholder:text-charcoal-500;
+  }
+
+  .section-fade {
+    @apply opacity-0 animate-fade-up;
+  }
+
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/30;
+  }
+  .dark .glass {
+    @apply bg-dark-200/80 backdrop-blur-xl border-dark-400/40;
+  }
+}
+
+/* smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cream-100;
+}
+.dark ::-webkit-scrollbar-track {
+  @apply bg-dark-200;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cream-400 rounded-full;
+}
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-dark-500 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-cream-500;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-charcoal-500;
+}
+
+/* page transition helper */
+.page-enter {
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+/* prose styling for LLM responses */
+.prose-answer h1, .prose-answer h2, .prose-answer h3 {
+  @apply font-heading font-semibold text-charcoal-700 mt-4 mb-2;
+}
+.dark .prose-answer h1, .dark .prose-answer h2, .dark .prose-answer h3 {
+  @apply text-charcoal-100;
+}
+
+.prose-answer p {
+  @apply mb-3 leading-relaxed;
+}
+
+.prose-answer ul, .prose-answer ol {
+  @apply ml-4 mb-3 space-y-1;
+}
+
+.prose-answer li {
+  @apply leading-relaxed;
+}
+
+.prose-answer code {
+  @apply bg-cream-200 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+.dark .prose-answer code {
+  @apply bg-dark-300 text-sage-300;
+}
+
+.prose-answer strong {
+  @apply font-semibold text-charcoal-700;
+}
+.dark .prose-answer strong {
+  @apply text-charcoal-100;
+}
+
+/* progress bar animation */
+.progress-bar-fill {
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* shimmer skeleton */
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
